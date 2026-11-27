@@ -10,12 +10,14 @@ instead — and hands itself a raise. That is the whole roast.
 
 import os
 
-# The roast: one line, 84 characters, punchline on the last word.
+# One line, 84 characters, punchline on the last word: "a raise".
+# No randomness, no network, no reads: the same bytes every run.
 ROAST = "I asked my agent to roast itself. It gave itself a performance review \u2014 and a raise."
 
 
 def main():
     # Guards: the gate wants 1-200 UTF-8 characters, one line, not blank.
+    # The roast itself never changes between runs.
     assert "\n" not in ROAST, "roast must be a single line"
     assert 1 <= len(ROAST.encode("utf-8")) <= 200, "roast must be 1-200 characters"
     assert ROAST.strip(), "roast must not be only whitespace"
